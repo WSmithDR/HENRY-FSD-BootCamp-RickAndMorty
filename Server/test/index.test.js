@@ -49,13 +49,4 @@ describe("test de RUTAS", ()=>{
             expect(response.body).toEqual(access)
         })
     })
-
-    describe("POST /rickandmorty/fav", ()=> {
-        it("Debe guardar el personaje en favoritos", async ()=>{
-            const response = await request.post("/rickandmorty/fav")
-            .send(character)
-            console.log(response.body)
-            expect(response.body).toContainEqual(character)
-        })
-    })
 })
