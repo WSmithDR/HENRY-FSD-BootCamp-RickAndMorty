@@ -1,15 +1,13 @@
 const login = require("../controllers/login")
 const getCharById = require("../controllers/getCharById")
 const postFav = require("./../controllers/postFav")
-const deleteFav = require("./../controllers/deleteFav")
+const deleteFav = require("../controllers/deleteFav")
 const postUser = require("./../controllers/postUser")
 const authMiddleware = require("../middlewares/auth")
 
 const router = require("express").Router()
 
-router.get("/character/:id", (request, response) =>{
-    getCharById(request, response)
-})
+router.get("/character/:id", authMiddleware, getCharById)
 
 router.post("/login", login)
 

@@ -1,4 +1,4 @@
-const { Favorite, User, conn } = require("../config/DB_connection")
+const { User, conn, Character } = require("../config/DB_connection")
 
 const postFav = async (request, response) => {
     const transaction = await conn.transaction()
@@ -19,7 +19,7 @@ const postFav = async (request, response) => {
         }
 
         // Crear o encontrar el favorito
-        const [favorite, created] = await Favorite.findOrCreate({
+        const [favorite, created] = await Character.findOrCreate({
             where: { id, name, origin, status, image, species, gender },
             transaction
         })
@@ -32,10 +32,10 @@ const postFav = async (request, response) => {
         }
 
         // Asociar el favorito al usuario
-        await user.addFavorite(favorite, { transaction })
+        await user.addCharacter(favorite, { transaction })
         
         // Obtener los favoritos actualizados del usuario
-        const userFavorites = await user.getFavorites({ transaction })
+        const userFavorites = await user.getCharacters({ transaction })
         
         const message = created 
             ? "Favorite added successfully" 

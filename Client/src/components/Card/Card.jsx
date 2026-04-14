@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { addFav, removeFav } from "../../redux/actions/actions";
+import { addFav, removeFav, removeChar } from "../../redux/actions/actions";
 import { connect } from "react-redux";
 import {
   CardContainer,
@@ -17,9 +17,9 @@ const Card = ({
   gender,
   origin,
   image,
-  onClose,
   addFav,
-  removeFav
+  removeFav,
+  removeChar
 }) => {
   const [isFav, setIsFav] = useState(false);
 
@@ -40,10 +40,11 @@ const Card = ({
       });
     }
   };
+
   return (
     <CardContainer>
       <img src={image} alt={name} />
-      <CloseButton onClick={() => onClose(id)}>❌</CloseButton>
+      <CloseButton onClick={() => removeChar(id)}>❌</CloseButton>
       {isFav ? (
         <FavoriteButton onClick={favoriteHandler}>❤️</FavoriteButton>
       ) : (
@@ -56,11 +57,11 @@ const Card = ({
   );
 };
 
-
 const mapDispatchToProps = (dispatch) => {
   return {
     addFav: (character) => dispatch(addFav(character)),
     removeFav: (id) => dispatch(removeFav(id)),
+    removeChar: (id) => dispatch(removeChar(id)),
   };
 };
 

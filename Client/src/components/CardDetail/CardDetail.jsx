@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { addFav, removeFav } from "../../redux/actions/actions";
-import { CardContainer, FavoriteButton, CloseButton} from "./cardDetailStyles"; // Importa los estilos
+import { CardContainer, FavoriteButton } from "./cardDetailStyles"; // Importa los estilos
 
 const CardDetail = ({
    id,
@@ -11,7 +11,6 @@ const CardDetail = ({
    gender,
    origin,
    image,
-   onClose,
    addFav,
    removeFav,
    myFavorites
@@ -49,8 +48,7 @@ const CardDetail = ({
          ) : (
             <FavoriteButton onClick={favoriteHandler}>🤍</FavoriteButton>
          )}
-         <CloseButton onClick={() => onClose(id)}>X</CloseButton>
-         <p><strong>Name: </strong>{name}</p>
+      <p><strong>Name: </strong>{name}</p>
          <p><strong>Status: </strong>{status}</p>
          <p><strong>Species: </strong>{species}</p>
          <p><strong>Gender: </strong>{gender}</p>

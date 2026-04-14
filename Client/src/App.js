@@ -1,26 +1,24 @@
 import './App.css';
 import NavBar from './components/NavBar/NavBar';
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom"
 import { useDispatch, useSelector } from 'react-redux'
-import { login, logout} from './redux/actions/actions'
+import { fetchChardById, login, logout} from './redux/actions/actions'
 import About from './components/About/About';
 import Detail from "./components/Detail/Detail"
 import Favorites from './components/Favorites/Favorites';
 import Login from './components/Login/Login';
 import Cards from './components/Cards/Cards';
-import axios from 'axios';
-import config from "./config";
 
 function App() {
    //Hooks
-   const [characters, setCharacters] = useState([])
+   //const [characters, setCharacters] = useState([])
    const location = useLocation()
    const navigate = useNavigate()
    const dispatch = useDispatch()
 
    // Obtener estado del Redux store
-   const { access } = useSelector(state => state)
+   const { access, myCharacters} = useSelector(state => state)
 
    // Redirigir si no hay acceso
    useEffect(() => {
@@ -33,20 +31,13 @@ function App() {
 
    //Handlers
    const onSearch = async (id) => {
-      try {
-         const { data } = await axios(`${config.api.baseURL}/character/${id}`)
-
-         if (data.name) setCharacters([...characters, data])
-
-      } catch (error) {
-         alert("¡No hay personaje con este Id!")
-      }
+     dispatch(fetchChardById(id))
    }
 
-   const onClose = (id) => {
-      const filteredCharacters = characters.filter(character => character.id !== Number(id))
+   /*const onClose = (id) => {
+      const filteredCharacters = myCharacters.filter(character => character.id !== Number(id))
       setCharacters(filteredCharacters)
-   }
+   }*/
 
    const handleLogin = async (userData) => {
       console.log('handleLogin called')
@@ -69,10 +60,10 @@ function App() {
          }
          <Routes>
             <Route path="/" element={<Login login={handleLogin} />} />
-            <Route path="/home" element={<Cards characters={characters} onClose={onClose} />} />
+            <Route path="/home" element={<Cards characters={myCharacters}/>} />
             <Route path="/about" element={<About />} />
             <Route path="/detail/:id" element={<Detail />} />
-            <Route path="/favorites" element={<Favorites onClose={onClose} />} />
+            <Route path="/favorites" element={<Favorites />} />
          </Routes>
       </div>
    );

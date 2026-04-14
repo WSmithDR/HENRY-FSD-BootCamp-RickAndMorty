@@ -1,6 +1,7 @@
 const { Sequelize } = require(`sequelize`)
-const FavoriteModel = require("./../Models/Favorite")
+const CharacterModel = require("./../Models/Character")
 const UserModel = require("./../Models/User")
+const UserCharacterModel = require("./../Models/UserCharacter")
 const { dbUser, dbPassword, dbHost, dbName } = require("./env")
 
 
@@ -21,17 +22,20 @@ const test_db_connection = async () => {
 test_db_connection()
 
 
-FavoriteModel(sequelize)
+CharacterModel(sequelize)
 UserModel(sequelize)
+UserCharacterModel(sequelize)
 
 //Puse un script para verifir la conexion a la base de datos
 
-const { User, Favorite } = sequelize.models
-User.belongsToMany(Favorite, { through: 'user_favorite', timestamps: false })
-Favorite.belongsToMany(User, { through: 'user_favorite', timestamps: false })
+const { User, Character, UserCharacter } = sequelize.models
+console.log("sequelize models: ", sequelize.models)
+User.belongsToMany(Character, { through: UserCharacter, timestamps: false })
+Character.belongsToMany(User, { through: UserCharacter, timestamps: false })
 
 module.exports = {
     User,
-    Favorite,
+    Character,
+    UserCharacter,
     conn: sequelize
 }

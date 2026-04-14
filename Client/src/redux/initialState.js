@@ -1,6 +1,7 @@
 
 
 const initialState = {
+    myCharacters: [],
     myFavorites: [],
     allFavoriteCharacters: [],
     user: null,

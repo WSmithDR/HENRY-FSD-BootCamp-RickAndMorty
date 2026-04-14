@@ -8,7 +8,9 @@ import {
     ADD_FAV,
     REMOVE_FAV,
     FILTER_CARDS,
-    ORDER_CARDS
+    ORDER_CARDS,
+    FETCH_CHAR_BY_ID,
+    REMOVE_CHAR
 } from './actions-types'
 
 // Action creators simples
@@ -87,6 +89,11 @@ export const removeFav = (id) => {
     }
 }
 
+export const removeChar = (id) => ({
+    type: REMOVE_CHAR,
+    payload: id
+})
+
 export const filterCards = (gender) => ({
     type: FILTER_CARDS,
     payload: gender
@@ -96,3 +103,23 @@ export const orderCards = (order) => ({
     type: ORDER_CARDS,
     payload: order
 })
+
+
+export const fetchChardById = (id)=>{
+    return async (dispatch)=>{
+        try {
+            const {data} = await api.get(`/character/${id}`)
+            if(data.name){
+                dispatch(
+                    {
+                        type: FETCH_CHAR_BY_ID,
+                        payload: data
+                    }
+                )
+            }
+        } catch (error) {
+            console.error("Error fetching a char by id: ", error)
+        }
+
+    }
+}

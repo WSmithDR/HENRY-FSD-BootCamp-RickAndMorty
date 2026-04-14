@@ -3,11 +3,11 @@ import { filterCards, orderCards, removeFav } from "../../redux/actions/actions"
 import StyledCardsContainer from "../Cards/styledCardsContainer"
 import CardDetail from "../CardDetail/CardDetail"
 
-const Favorites = ({myFavorites, onClose, removeFav})=>{
-    const closeFavorite = (id)=>{
+const Favorites = ({myFavorites})=>{
+    /*const closeFavorite = (id)=>{
         onClose(id)
         removeFav(id)
-    }
+    }*/
 
     const dispatch = useDispatch()
 
@@ -42,9 +42,8 @@ const Favorites = ({myFavorites, onClose, removeFav})=>{
                 status={favChar.status}
                 species={favChar.species}
                 gender={favChar.gender}
-                origin={favChar.origin.name}
+                origin={favChar.origin}
                 image={favChar.image}
-                onClose={()=>closeFavorite(favChar.id)}
             />)}
             </StyledCardsContainer>
         </div>
